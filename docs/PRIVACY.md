@@ -41,4 +41,4 @@ Android 外壳使用 Capacitor，网页运行时使用浏览器原生能力。�
 
 可通过项目 GitHub 仓库的 Issues 页面联系项目维护者：
 
-https://github.com/sf1997xg-code/wenxin-minnan-deities/issues
+https://github.com/tomybelovedxin-pixel/wenxin-minnan-deities/issues
