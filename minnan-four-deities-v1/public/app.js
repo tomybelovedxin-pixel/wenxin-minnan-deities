@@ -466,3 +466,9 @@ function bindEvents() {
 renderDeities();
 bindEvents();
 document.body.dataset.ready = "true";
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
