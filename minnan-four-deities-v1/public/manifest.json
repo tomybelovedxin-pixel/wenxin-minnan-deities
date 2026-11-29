@@ -1,0 +1,16 @@
+{
+  "name": "问心 · 闽南数字掷杯",
+  "short_name": "问心",
+  "description": "完全离线的闽南传统月牙形筊杯数字体验应用，内置妈祖与观音菩萨，支持本机离线导入自定义神明画卷。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4ead7",
+  "theme_color": "#7d201b",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

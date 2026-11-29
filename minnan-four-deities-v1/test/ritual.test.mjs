@@ -3,39 +3,69 @@ import test from "node:test";
 
 import {
   DEITIES,
+  createCustomDeity,
   createThrow,
+  getAllDeities,
   getDeity,
+  isValidDeityName,
   isValidQuestion,
-  resolveFaces
+  loadCustomDeities,
+  resolveFaces,
+  saveCustomDeities
 } from "../public/ritual.mjs";
 
 
-test("defines four distinct deity illustrations in display order", () => {
+test("defines two built-in deity illustrations (妈祖 & 观音菩萨) with relative paths", () => {
   assert.deepEqual(
     DEITIES.map((deity) => deity.name),
-    ["妈祖", "观音菩萨", "关帝爷", "玄天上帝"]
+    ["妈祖", "观音菩萨"]
   );
   assert.deepEqual(
     DEITIES.map((deity) => deity.image),
     [
-      "/assets/deities/mazu.jpg",
-      "/assets/deities/guanyin.jpg",
-      "/assets/deities/guandi.jpg",
-      "/assets/deities/xuantian.jpg"
+      "./assets/deities/mazu.jpg",
+      "./assets/deities/guanyin.jpg"
     ]
   );
   assert.deepEqual(
     DEITIES.map((deity) => deity.seatedImage),
     [
-      "/assets/deities/seated-mazu.jpg",
-      "/assets/deities/seated-guanyin.jpg",
-      "/assets/deities/seated-guandi.jpg",
-      "/assets/deities/seated-xuantian.jpg"
+      "./assets/deities/seated-mazu.jpg",
+      "./assets/deities/seated-guanyin.jpg"
     ]
   );
-  assert.equal(DEITIES.every((deity) => !("tone" in deity)), true);
+  assert.equal(DEITIES.every((deity) => deity.custom === false), true);
   assert.equal(getDeity("guanyin").name, "观音菩萨");
   assert.throws(() => getDeity("unknown"), /未知神明/);
+});
+
+
+test("supports creating, persisting, and looking up custom deities offline", () => {
+  const custom = createCustomDeity({
+    id: "custom-guandi",
+    name: "关帝爷",
+    image: "data:image/jpeg;base64,/9j/test"
+  });
+  assert.equal(custom.custom, true);
+  assert.equal(custom.seatedImage, custom.image);
+
+  const mem = new Map();
+  const fakeStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v))
+  };
+  saveCustomDeities([custom], fakeStorage);
+  const loaded = loadCustomDeities(fakeStorage);
+  assert.equal(loaded.length, 1);
+  assert.equal(loaded[0].name, "关帝爷");
+  assert.equal(getDeity("custom-guandi", loaded).name, "关帝爷");
+  assert.equal(getAllDeities(loaded).length, 3);
+
+  assert.equal(isValidDeityName("土地公"), true);
+  assert.equal(isValidDeityName("   "), false);
+  assert.equal(isValidDeityName("一".repeat(17)), false);
+  assert.throws(() => createCustomDeity({ name: "", image: "data:image/png;base64,a" }));
+  assert.throws(() => createCustomDeity({ name: "关帝爷", image: "" }));
 });
 
 
@@ -91,4 +121,3 @@ test("accepts questions from 1 to 200 characters", () => {
   assert.equal(isValidQuestion("问".repeat(200)), true);
   assert.equal(isValidQuestion("问".repeat(201)), false);
 });
-

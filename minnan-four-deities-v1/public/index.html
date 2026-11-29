@@ -2,26 +2,40 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#7d201b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta
       name="description"
-      content="选择妈祖、观音菩萨、关帝爷或玄天上帝，输入心中所问，并通过闽南传统月牙形筊杯完成数字投杯体验。"
+      content="完全离线的闽南传统月牙形筊杯体验应用，内置妈祖、观音菩萨，并支持本机离线导入自定义神明画卷。"
     >
     <title>问心</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
   </head>
   <body data-ready="false">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <div class="page-weave" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="brand" href="/" id="brand-home" aria-label="返回四位神明首页">
+      <a class="brand" href="./" id="brand-home" aria-label="返回首页">
         <span class="brand-seal" aria-hidden="true">问</span>
         <span class="brand-name">问心</span>
       </a>
-      <span class="header-ornament" aria-hidden="true">诚 · 敬 · 和</span>
+      <div class="header-actions">
+        <span class="header-ornament" aria-hidden="true">诚 · 敬 · 和</span>
+        <button
+          class="sound-toggle"
+          id="sound-toggle"
+          type="button"
+          aria-pressed="true"
+          title="切换落杯木声"
+        >
+          落杯声：开
+        </button>
+      </div>
     </header>
 
     <main id="main-content">
@@ -32,23 +46,23 @@
         </div>
 
         <div class="deity-grid" id="deity-grid" aria-live="polite">
-          <div class="loading-panel">正在展开四幅神明画卷……</div>
+          <div class="loading-panel">正在展开神明画卷……</div>
         </div>
 
         <div class="home-note">
           <span aria-hidden="true">◆</span>
-          静心一问，落杯即可
+          静心一问，落杯即可 · 支持本机离线导入自定义神明
           <span aria-hidden="true">◆</span>
         </div>
         <div class="temple-scene" aria-hidden="true">
-          <img src="/assets/decor/temple-scene.jpg" alt="">
+          <img src="./assets/decor/temple-scene.jpg" alt="">
         </div>
       </section>
 
       <section class="view ritual-view" data-view="ritual" hidden aria-labelledby="ritual-deity-name">
         <button class="back-button" id="back-home" type="button">
           <span aria-hidden="true">←</span>
-          返回四位神明
+          返回选择神明
         </button>
 
         <div class="ritual-layout">
@@ -62,16 +76,16 @@
           <div class="ritual-content">
             <div class="ritual-heading">
               <p class="eyebrow">心中所问 · 静候落杯</p>
-              <h1 class="visually-hidden" id="ritual-deity-name"></h1>
+              <h1 class="ritual-deity-title" id="ritual-deity-name"></h1>
             </div>
 
             <div class="question-block">
               <label for="question">我的请示</label>
               <textarea
                 id="question"
-                rows="5"
+                rows="4"
                 maxlength="200"
-                placeholder="请输入您想请示的问题......"
+                placeholder="请输入您想请示的问题……"
               ></textarea>
               <div class="question-meta">
                 <p id="question-error" role="alert" aria-live="polite"></p>
@@ -92,14 +106,14 @@
               >
                 <div class="cup cup-a">
                   <div class="cup-inner">
-                    <img class="cup-face cup-flat" src="/assets/jiaobei/cup-flat.png" alt="">
-                    <img class="cup-face cup-round" src="/assets/jiaobei/cup-round.png" alt="">
+                    <img class="cup-face cup-flat" src="./assets/jiaobei/cup-flat.png" alt="">
+                    <img class="cup-face cup-round" src="./assets/jiaobei/cup-round.png" alt="">
                   </div>
                 </div>
                 <div class="cup cup-b">
                   <div class="cup-inner">
-                    <img class="cup-face cup-flat" src="/assets/jiaobei/cup-flat.png" alt="">
-                    <img class="cup-face cup-round" src="/assets/jiaobei/cup-round.png" alt="">
+                    <img class="cup-face cup-flat" src="./assets/jiaobei/cup-flat.png" alt="">
+                    <img class="cup-face cup-round" src="./assets/jiaobei/cup-round.png" alt="">
                   </div>
                 </div>
                 <span class="cup-shadow cup-a-shadow" aria-hidden="true"></span>
@@ -119,15 +133,18 @@
               class="result-panel"
               id="result-panel"
               data-state="idle"
+              data-result=""
               aria-live="polite"
               hidden
             >
+              <div class="result-badge" id="result-badge">杯象已定</div>
               <h2 id="result-label"></h2>
+              <p class="result-faces-text" id="result-faces-text"></p>
               <div class="result-cups" id="result-cups" aria-label="本次杯象图示">
-                <div class="mini-cup" data-cup="a">
+                <div class="mini-cup mini-cup-a" data-cup="a">
                   <img id="result-cup-a" alt="第一枚筊杯" src="">
                 </div>
-                <div class="mini-cup" data-cup="b">
+                <div class="mini-cup mini-cup-b" data-cup="b">
                   <img id="result-cup-b" alt="第二枚筊杯" src="">
                 </div>
               </div>
@@ -139,17 +156,52 @@
         </div>
 
         <p class="ritual-disclaimer">
-          本平台为数字模拟投杯体验，不代表真实的神明回应。
+          本平台为离线数字模拟投杯体验，不代表真实的神明回应；提问内容不保存、不上传。
         </p>
       </section>
     </main>
 
+    <!-- 自定义导入神明弹窗（完全离线，仅保存在本机浏览器） -->
+    <div class="modal-backdrop" id="custom-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+        <div class="modal-header">
+          <h2 id="custom-modal-title">自定义请入神明</h2>
+          <button class="modal-close" id="custom-modal-close" type="button" aria-label="关闭弹窗">×</button>
+        </div>
+        <p class="modal-hint">图片仅缓存在您的本机浏览器中，完全离线，绝不上传至任何服务器。</p>
+        <form id="custom-deity-form" novalidate>
+          <div class="form-field">
+            <label for="custom-deity-name">神明称呼</label>
+            <input
+              id="custom-deity-name"
+              type="text"
+              maxlength="16"
+              placeholder="例如：关帝爷、土地公、城隍爷"
+              autocomplete="off"
+            >
+          </div>
+          <div class="form-field">
+            <label for="custom-deity-file">选择本地图片</label>
+            <input id="custom-deity-file" type="file" accept="image/*">
+            <div class="custom-preview" id="custom-preview" hidden>
+              <img id="custom-preview-img" src="" alt="自定义神明预览">
+            </div>
+          </div>
+          <p class="form-error" id="custom-form-error" role="alert"></p>
+          <div class="modal-actions">
+            <button class="secondary-button" id="custom-cancel" type="button">取消</button>
+            <button class="primary-button" id="custom-submit" type="submit">保存画卷</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <footer class="site-footer">
-      <span>问心 · 数字请示</span>
+      <span>问心 · 离线数字请示</span>
       <span>静心所问，观杯自省</span>
     </footer>
 
     <noscript>请启用 JavaScript 以完成投杯体验。</noscript>
-    <script type="module" src="/app.js"></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>
