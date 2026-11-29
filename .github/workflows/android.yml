@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -62,3 +62,17 @@ jobs:
           name: wenxin-debug-apk
           path: minnan-four-deities-v1/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish public APK to GitHub Releases
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: 问心 Android 离线安装包（最新构建）
+          body: |
+            完全离线的《问心》原生 Android APK 安装包（内置妈祖与观音菩萨画卷、3D 月牙筊杯与本机离线自定义神明导入，开飞行模式即可运行）。
+
+            下载下方 `wenxin-android.apk` 到手机直接安装即可。
+          make_latest: true
+          files: |
+            minnan-four-deities-v1/android/app/build/outputs/apk/debug/app-debug.apk => wenxin-android.apk

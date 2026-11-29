@@ -1,6 +1,7 @@
 # 问心
 
-> **在线体验（手机可直接添加到主屏幕当离线 App 用）**：https://tomybelovedxin-pixel.github.io/wenxin-minnan-deities/
+> - **在线直玩（iOS / Android 添加到主屏幕即可开飞行模式离线运行）**：https://tomybelovedxin-pixel.github.io/wenxin-minnan-deities/
+> - **Android 离线 APK 直接下载**：https://github.com/tomybelovedxin-pixel/wenxin-minnan-deities/releases/latest
 
 一款完全离线的闽南传统数字掷杯体验应用（支持 Web、PWA 离线添加到主屏幕及 Capacitor Android App）。内置**妈祖**、**观音菩萨**两幅国风画卷，同时支持用户**自定义导入本地神明图片与称呼**（纯离线缓存在本机浏览器，绝不上传服务器）。输入一个只保留在当前页面中的问题，伴随木质落杯声与 3D 弹跳动效完成一次掷杯，查看圣杯、笑杯或阴杯。当前问题结束后可直接继续请示下一问。
 
