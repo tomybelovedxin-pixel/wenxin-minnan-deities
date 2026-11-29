@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <!-- 饱满朱砂红漆拱背渐变 -->
+    <radialGradient id="roundLacquer" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#d44434"/>
+      <stop offset="38%" stop-color="#a3231c"/>
+      <stop offset="78%" stop-color="#6e1310"/>
+      <stop offset="100%" stop-color="#450a08"/>
+    </radialGradient>
+    <!-- 拱背漆面柔和高光 -->
+    <linearGradient id="archGloss" x1="20%" y1="15%" x2="80%" y2="85%">
+      <stop offset="0%" stop-color="#fff0d9" stop-opacity="0.58"/>
+      <stop offset="45%" stop-color="#ffcf9e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 边缘暗部立体轮廓 -->
+    <linearGradient id="edgeDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c93a2b"/>
+      <stop offset="100%" stop-color="#3a0806"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 饱满红漆凸面（阴面朝上） -->
+  <path d="M 44 30 C 126 22, 188 76, 180 150 C 176 182, 156 202, 134 204 C 118 156, 88 104, 44 30 Z"
+        fill="url(#roundLacquer)" stroke="url(#edgeDark)" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- 拱背立体弧面高光 -->
+  <path d="M 78 48 C 122 54, 152 90, 154 142 C 154 156, 150 168, 144 176 C 141 134, 118 86, 78 48 Z"
+        fill="url(#archGloss)"/>
+
+  <!-- 顶部柔和点状反光 -->
+  <ellipse cx="114" cy="84" rx="14" ry="30" transform="rotate(-32 114 84)"
+           fill="#ffe9cc" opacity="0.24"/>
+
+  <!-- 内弧暗影增强圆润鼓起感 -->
+  <path d="M 48 34 C 92 104, 120 152, 134 200"
+        fill="none" stroke="#2d0504" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+</svg>

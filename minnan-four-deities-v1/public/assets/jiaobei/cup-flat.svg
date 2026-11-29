@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <!-- 外圈朱砂红漆侧壁 -->
+    <linearGradient id="rimRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b52d22"/>
+      <stop offset="55%" stop-color="#8b1d17"/>
+      <stop offset="100%" stop-color="#5a100d"/>
+    </linearGradient>
+    <!-- 平面剖面温润红木/竹根色 -->
+    <linearGradient id="flatWood" x1="15%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#f3dbb4"/>
+      <stop offset="45%" stop-color="#e2be8a"/>
+      <stop offset="100%" stop-color="#c99a62"/>
+    </linearGradient>
+    <!-- 柔和内阴影 -->
+    <linearGradient id="innerRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8c4e2a" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18"/>
+    </linearGradient>
+    <clipPath id="flatClip">
+      <path d="M 46 28 C 122 24, 178 76, 172 146 C 169 175, 152 194, 134 198 C 122 152, 92 102, 46 28 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 厚度底座（红漆边缘，增强立体感） -->
+  <path d="M 43 32 C 124 22, 188 76, 181 150 C 177 182, 158 202, 136 205 C 120 156, 89 105, 43 32 Z"
+        fill="url(#rimRed)"/>
+
+  <!-- 温润木质平面（阳面朝上） -->
+  <path d="M 46 28 C 122 24, 178 76, 172 146 C 169 175, 152 194, 134 198 C 122 152, 92 102, 46 28 Z"
+        fill="url(#flatWood)" stroke="#9e2a20" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- 细腻木纹线条 -->
+  <g clip-path="url(#flatClip)" fill="none" stroke="#9e6637" stroke-linecap="round" opacity="0.28">
+    <path d="M 58 40 C 110 56, 146 98, 150 182" stroke-width="2.2"/>
+    <path d="M 72 36 C 126 54, 158 96, 160 176" stroke-width="1.6"/>
+    <path d="M 88 42 C 134 64, 162 104, 166 164" stroke-width="1.4"/>
+    <path d="M 52 52 C 96 76, 128 118, 138 194" stroke-width="1.5"/>
+  </g>
+
+  <!-- 剖面斜边微光 -->
+  <path d="M 50 32 C 120 29, 172 78, 166 144 C 164 170, 149 188, 136 192"
+        fill="none" stroke="url(#innerRim)" stroke-width="3" stroke-linecap="round"/>
+</svg>

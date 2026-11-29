@@ -24,18 +24,7 @@
         <span class="brand-seal" aria-hidden="true">问</span>
         <span class="brand-name">问心</span>
       </a>
-      <div class="header-actions">
-        <span class="header-ornament" aria-hidden="true">诚 · 敬 · 和</span>
-        <button
-          class="sound-toggle"
-          id="sound-toggle"
-          type="button"
-          aria-pressed="true"
-          title="切换落杯木声"
-        >
-          落杯声：开
-        </button>
-      </div>
+      <span class="header-ornament" aria-hidden="true">诚 · 敬 · 和</span>
     </header>
 
     <main id="main-content">
@@ -106,15 +95,17 @@
               >
                 <div class="cup cup-a">
                   <div class="cup-inner">
-                    <img class="cup-face cup-flat" src="./assets/jiaobei/cup-flat.png" alt="">
-                    <img class="cup-face cup-round" src="./assets/jiaobei/cup-round.png" alt="">
+                    <img class="cup-face cup-flat" src="./assets/jiaobei/cup-flat.svg" alt="平面">
+                    <img class="cup-face cup-round" src="./assets/jiaobei/cup-round.svg" alt="凸面">
                   </div>
+                  <span class="cup-face-tag" id="cup-tag-a" aria-hidden="true"></span>
                 </div>
                 <div class="cup cup-b">
                   <div class="cup-inner">
-                    <img class="cup-face cup-flat" src="./assets/jiaobei/cup-flat.png" alt="">
-                    <img class="cup-face cup-round" src="./assets/jiaobei/cup-round.png" alt="">
+                    <img class="cup-face cup-flat" src="./assets/jiaobei/cup-flat.svg" alt="平面">
+                    <img class="cup-face cup-round" src="./assets/jiaobei/cup-round.svg" alt="凸面">
                   </div>
+                  <span class="cup-face-tag" id="cup-tag-b" aria-hidden="true"></span>
                 </div>
                 <span class="cup-shadow cup-a-shadow" aria-hidden="true"></span>
                 <span class="cup-shadow cup-b-shadow" aria-hidden="true"></span>
@@ -140,14 +131,6 @@
               <div class="result-badge" id="result-badge">杯象已定</div>
               <h2 id="result-label"></h2>
               <p class="result-faces-text" id="result-faces-text"></p>
-              <div class="result-cups" id="result-cups" aria-label="本次杯象图示">
-                <div class="mini-cup mini-cup-a" data-cup="a">
-                  <img id="result-cup-a" alt="第一枚筊杯" src="">
-                </div>
-                <div class="mini-cup mini-cup-b" data-cup="b">
-                  <img id="result-cup-b" alt="第二枚筊杯" src="">
-                </div>
-              </div>
               <div class="result-actions">
                 <button class="primary-button" id="continue-button" type="button">继续请示</button>
               </div>
